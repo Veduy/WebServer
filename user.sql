@@ -1,0 +1,14 @@
+CREATE DATABASE IF NOT EXISTS membership;
+USE membership;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id VARCHAR(50) NOT NULL UNIQUE,
+    passwd VARCHAR(255) NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Insert a test user
+INSERT INTO users (user_id, passwd, name) VALUES ('testuser', 'testpass', '홍길동');
